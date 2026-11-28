@@ -293,9 +293,9 @@ final class GameView extends View {
 
     private void drawStation() {
         art.station();
-        drawStationHeader();
         drawStationMarkers();
         drawStationAgents();
+        drawStationHeader();
         drawControls();
         if (panel != null) drawPanel();
         else if (sabotagePicker) drawSabotagePicker();
@@ -337,7 +337,7 @@ final class GameView extends View {
             art.p.setShader(new android.graphics.RadialGradient(match.human.point.x, match.human.point.y, 315,
                 new int[]{0x00061219, 0x45061219, 0xD3061219}, new float[]{0, .37f, .78f},
                 android.graphics.Shader.TileMode.CLAMP));
-            art.rect(220, 120, 1061, 624, WHITE);
+            art.round(220, 137, 1061, 624, 18, WHITE);
             art.p.setShader(null);
         }
         boolean little = !match.human.active;
@@ -648,7 +648,8 @@ final class GameView extends View {
         } else if (match.human.active) {
             int seen = humanWitness();
             if (seen > 0) art.text("Você viu " + match.agents[seen].name + " isolar um traje.", 88, 559, 17, MINT, art.bold);
-            else art.text("Compare o local do vestígio com os relatos.", 88, 559, 17, SOFT, art.regular);
+            else art.text(council.trace == null ? "Compare os relatos sobre os setores."
+                : "Compare o local do vestígio com os relatos.", 88, 559, 17, SOFT, art.regular);
         } else {
             art.text("Você acompanha a votação como observador.", 88, 559, 17, SOFT, art.regular);
         }

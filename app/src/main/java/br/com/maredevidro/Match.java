@@ -563,19 +563,20 @@ final class Match {
             if (!bot.active || bot == human) continue;
             int best = suspect(bot, 7);
             boolean recent = bot.observed >= 0 && agents[bot.observed].active && elapsed - bot.observedAt <= 14;
+            String observedName = recent ? (bot.observed == 0 ? "você" : agents[bot.observed].name) : "";
             if (best >= 0 && !bot.spy && bot.witnessed[best] > 0) {
                 Agent target = agents[bot.witnessed[best] - 1];
                 council.statements.add(bot.name + " · Vi " + agents[best].name + " isolar " + target.name + ".");
             } else if (bot.spy && trace != null) {
                 if (recent && random.nextBoolean()) {
-                    council.statements.add(bot.name + " · Cruzei com " + agents[bot.observed].name + " em " + bot.observedSector + ".");
+                    council.statements.add(bot.name + " · Cruzei com " + observedName + " em " + bot.observedSector + ".");
                 } else {
                     council.statements.add(bot.name + " · Eu estava em " + bot.lastSector + ".");
                 }
             } else if (trace != null && recent && bot.suspicion[bot.observed] >= 2.8f) {
-                council.statements.add(bot.name + " · " + agents[bot.observed].name + " estava perto do vestígio.");
+                council.statements.add(bot.name + " · " + observedName + " estava perto do vestígio.");
             } else if (recent) {
-                council.statements.add(bot.name + " · Vi " + agents[bot.observed].name + " em " + bot.observedSector + ".");
+                council.statements.add(bot.name + " · Vi " + observedName + " em " + bot.observedSector + ".");
             } else {
                 council.statements.add(bot.name + " · Eu estava em " + bot.lastSector + ".");
             }
