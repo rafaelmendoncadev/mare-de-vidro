@@ -1,0 +1,12 @@
+<resources>
+    <color name="icon_ocean">#0B1E29</color>
+    <string name="app_name">Maré de Vidro</string>
+    <style name="Theme.Mare" parent="android:style/Theme.Material.NoActionBar">
+        <item name="android:fontFamily">sans</item>
+        <item name="android:windowFullscreen">true</item>
+        <item name="android:windowBackground">#08131B</item>
+        <item name="android:colorAccent">#74F0C4</item>
+        <item name="android:windowActionModeOverlay">true</item>
+        <item name="android:windowOptOutEdgeToEdgeEnforcement">true</item>
+    </style>
+</resources>

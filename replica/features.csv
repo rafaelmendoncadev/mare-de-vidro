@@ -1,0 +1,10 @@
+feature,area,priority,original,clone,notes
+Configuração offline,S01,must,convenção adaptada,yes,Um humano e quatro a oito bots
+Papéis secretos,S02,must,convenção de gênero,yes,Técnico e Infiltrado
+Exploração e IA local,S03,must,convenção adaptada,yes,Seis setores e navegação por pontos
+Minijogos de manutenção,S04,must,convenção adaptada,yes,Pulso sintonia e pressão
+Sabotagem e reparo,S03–S04,must,convenção adaptada,yes,Blecaute e pressão crítica
+Relato e votação,S05,must,convenção de gênero,yes,Depoimentos baseados em observações
+Vitória derrota e revanche,S06,must,convenção de gênero,yes,Manutenção expulsão paridade e pressão
+Pausa e som,S07,should,original,yes,Preferências no aparelho
+Ativos e identidade de terceiros,Apresentação,could,fora do escopo,skip,Arte áudio e textos próprios
