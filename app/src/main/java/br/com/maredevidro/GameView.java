@@ -247,13 +247,13 @@ final class GameView extends View {
         }
         section("PARTICIPANTES", 68, 494);
         button("−", 68, 508, 125, 559, MINT, false, bots > 4, () -> {
-            bots--;
+            bots = Math.max(4, bots - 1);
             save();
         });
         art.round(132, 508, 364, 559, 9, PANEL);
         art.center("1 pessoa + " + bots + " bots", 248, 540, 20, TEXT, art.bold);
         button("+", 371, 508, 428, 559, MINT, false, bots < 8, () -> {
-            bots++;
+            bots = Math.min(8, bots + 1);
             save();
         });
         button(sound ? "Som ligado" : "Sem som", 451, 508, 590, 559, SOFT, false, true, this::toggleSound);
@@ -812,8 +812,17 @@ final class GameView extends View {
                 for (int i = hits.size() - 1; i >= 0; i--) {
                     Hit hit = hits.get(i);
                     if (hit.contains(x, y)) {
-                        hits.clear();
+                        Mode previousMode = mode;
+                        Match.Phase previousPhase = match == null ? null : match.phase;
+                        Panel previousPanel = panel;
+                        boolean wasPaused = paused;
+                        boolean wasChoosingSabotage = sabotagePicker;
                         hit.run.run();
+                        if (previousMode != mode || previousPanel != panel || wasPaused != paused
+                            || wasChoosingSabotage != sabotagePicker
+                            || previousPhase != (match == null ? null : match.phase)) {
+                            hits.clear();
+                        }
                         performClick();
                         handled = true;
                         break;
